@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bwin 简明使用指南与访问说明</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f5f9fc;
+            color: #1d2d3a;
+            line-height: 1.6;
+            padding: 1rem 1.2rem 2.5rem;
+        }
+        .page {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* hero 区域 */
+        .hero {
+            background: linear-gradient(135deg, #1a3b4c 0%, #2b677d 50%, #3b8b9e 100%);
+            color: white;
+            border-radius: 28px;
+            padding: 2.8rem 2rem 3rem;
+            margin: 1.2rem 0 2.4rem;
+            box-shadow: 0 12px 28px rgba(27, 78, 94, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -20%;
+            width: 280px;
+            height: 280px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.4rem;
+            position: relative;
+            z-index: 1;
+        }
+        .hero .sub {
+            font-size: 1.1rem;
+            opacity: 0.88;
+            max-width: 560px;
+            margin-top: 0.5rem;
+            font-weight: 350;
+            position: relative;
+            z-index: 1;
+        }
+        .hero .tagline {
+            display: inline-block;
+            margin-top: 1.2rem;
+            background: rgba(255,255,255,0.13);
+            backdrop-filter: blur(2px);
+            padding: 0.4rem 1.1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #daf0f5;
+        }
+
+        /* 网格卡片网格 */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 1.8rem 0;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.2rem;
+            margin: 2rem 0;
+        }
+        .card {
+            background: white;
+            border-radius: 22px;
+            padding: 1.6rem 1.4rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02), 0 1px 4px rgba(27,65,80,0.04);
+            border: 1px solid #e6f0f3;
+            transition: box-shadow 0.2s ease, transform 0.1s ease;
+        }
+        .card:hover {
+            box-shadow: 0 12px 24px -8px rgba(33, 102, 120, 0.12);
+            border-color: #b4d7e2;
+        }
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            color: #1b4e5e;
+            letter-spacing: -0.01em;
+        }
+        .card p {
+            font-size: 0.95rem;
+            color: #2c4050;
+            margin-bottom: 0.3rem;
+        }
+        .card-icon {
+            display: inline-block;
+            width: 2.2rem;
+            height: 2.2rem;
+            background: #d7eef3;
+            border-radius: 14px;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #1b6f84;
+        }
+
+        /* 使用建议块 */
+        .advice-block {
+            background: white;
+            border-radius: 22px;
+            padding: 1.6rem 1.8rem;
+            margin: 2rem 0 1.2rem;
+            border-left: 5px solid #2b8b9f;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        .advice-block h2 {
+            font-size: 1.4rem;
+            font-weight: 550;
+            color: #134652;
+            margin-bottom: 0.7rem;
+        }
+        .advice-block p {
+            margin-bottom: 0.6rem;
+        }
+
+        /* 说明区域 */
+        .note-area {
+            background: #e8f3f7;
+            border-radius: 22px;
+            padding: 1.5rem 1.8rem;
+            margin: 2rem 0;
+            font-size: 0.92rem;
+            border: 1px solid #c9e0e8;
+        }
+        .note-area strong {
+            color: #124b5a;
+        }
+
+        /* FAQ 摘要 – 简约 */
+        .faq-summary {
+            margin: 2.2rem 0 1rem;
+        }
+        .faq-summary h2 {
+            font-size: 1.3rem;
+            font-weight: 550;
+            color: #1b4e5e;
+            margin-bottom: 0.8rem;
+        }
+        .faq-item {
+            background: white;
+            border-radius: 18px;
+            padding: 0.9rem 1.4rem;
+            margin-bottom: 0.6rem;
+            border: 1px solid #dbe9ee;
+        }
+        .faq-item .q {
+            font-weight: 600;
+            color: #0d404f;
+        }
+        .faq-item .a {
+            margin-top: 0.2rem;
+            color: #2a4050;
+            font-size: 0.92rem;
+        }
+
+        /* 链接内联样式 */
+        a {
+            color: #198296;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #89c2d0;
+            transition: border 0.15s;
+        }
+        a:hover {
+            border-bottom: 2px solid #136d7d;
+            color: #0f5b68;
+        }
+
+        /* 页脚 */
+        .footer-note {
+            margin-top: 2.8rem;
+            font-size: 0.8rem;
+            color: #607a86;
+            text-align: center;
+            border-top: 1px solid #d6e4ea;
+            padding-top: 1.5rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            body { padding: 0.6rem; }
+            .hero { padding: 2rem 1.2rem; border-radius: 22px; }
+            .hero h1 { font-size: 1.6rem; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 1rem; }
+            .advice-block { padding: 1.2rem; }
+            .note-area { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <!-- hero -->
+    <div class="hero">
+        <h1>bwin · 简明指南</h1>
+        <div class="sub">一份关于访问、功能与使用场景的整理说明，供日常参考。</div>
+        <div class="tagline">⚡ 清晰 · 直接 · 无过度承诺</div>
+    </div>
+
+    <!-- 亮点卡片网格 2x2 -->
+    <div class="grid-2">
+        <div class="card">
+            <div class="card-icon">📋</div>
+            <h3>功能摘要</h3>
+            <p>平台提供体育赛事、游戏娱乐、实时数据等模块，界面布局清晰，分类直观。</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🧩</div>
+            <h3>使用场景</h3>
+            <p>适合日常休闲、体育爱好者以及希望了解数字娱乐选项的用户群体。</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🔎</div>
+            <h3>访问方式</h3>
+            <p>通过浏览器直接打开即可浏览内容，无需额外安装工具，适配主流设备。</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">⚙️</div>
+            <h3>亮点</h3>
+            <p>页面响应较快，导航简洁，可自定义部分偏好，适合快速获取信息。</p>
+        </div>
+    </div>
+
+    <!-- 使用建议 (独立区块) -->
+    <div class="advice-block">
+        <h2>💡 使用建议</h2>
+        <p>初次访问时，建议先浏览首页概览与分类标签，熟悉内容结构。如有注册或账户相关需求，请确保使用真实信息，并妥善保管凭证。</p>
+        <p>若遇到加载缓慢或区域限制，可尝试更换网络环境或清除浏览器缓存。部分功能可能需要启用 cookie 与 JavaScript。</p>
+        <p>更多详情可直接前往 <a href="https://portals-bwin.com">bwin</a> 了解，页面上有完整的帮助说明与条款。</p>
+    </div>
+
+    <!-- 可信但克制的访问说明 -->
+    <div class="note-area">
+        <strong>📌 访问说明</strong> — 
+        本页面仅提供信息参考与使用指引。<a href="https://portals-bwin.com">bwin</a> 所提供的内容均受当地法律法规约束。用户在访问前应自行确认所在地区是否允许相关服务。请理性使用，并根据个人情况作出判断。不鼓励过度投入或超出个人预期的行为。
+    </div>
+
+    <!-- FAQ 摘要 (3个简洁QA) -->
+    <div class="faq-summary">
+        <h2>❓ 常见问题摘要</h2>
+        <div class="faq-item">
+            <div class="q">是否需要注册才能浏览？</div>
+            <div class="a">大部分内容无需注册即可查看，但部分个性化功能或记录需要登录账户。</div>
+        </div>
+        <div class="faq-item">
+            <div class="q">移动端体验如何？</div>
+            <div class="a">页面采用响应式布局，在手机和平板上均可正常操作，菜单经过适配。</div>
+        </div>
+        <div class="faq-item">
+            <div class="q">遇到技术问题怎么办？</div>
+            <div class="a">可先查看站内帮助中心或常见问题板块，也可通过联系入口提交反馈。</div>
+        </div>
+    </div>
+
+    <!-- 额外小卡片: 使用节奏 -->
+    <div class="grid-3" style="margin-top:0.8rem;">
+        <div class="card" style="background:#f3faff;">
+            <h3>🏟️ 体育模块</h3>
+            <p>赛事列表、实时比分、历史数据，适合赛前赛后快速浏览。</p>
+        </div>
+        <div class="card" style="background:#f3faff;">
+            <h3>🎮 娱乐内容</h3>
+            <p>提供多种数字娱乐选项，界面风格统一，加载流畅。</p>
+        </div>
+        <div class="card" style="background:#f3faff;">
+            <h3>🛡️ 安全提醒</h3>
+            <p>请通过官方渠道访问，避免使用来源不明的镜像或第三方工具。</p>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer-note">
+        本介绍页仅为信息整理，不构成任何诱导或推荐。请根据自身情况合理使用。<br>
+        关于平台的具体条款与规则，请以 <a href="https://portals-bwin.com">bwin</a> 官方页面为准。
+    </div>
+</div>
+</body>
+</html>
